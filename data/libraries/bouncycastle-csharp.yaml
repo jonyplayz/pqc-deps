@@ -56,7 +56,7 @@ algorithms:
         quote: "- HQC: Update to v5."
         retrieved: 2026-11-16
 upgrade_notes: "ML-KEM, ML-DSA, SLH-DSA and hybrid TLS key exchange: supported in current releases; the sources don't state the first version."
-last_verified: 2026-11-16T12:44:47Z
+last_verified: 2026-11-30T15:41:18Z
 pipeline:
   watch_urls:
     - https://www.bouncycastle.org/download/bouncy-castle-c/
