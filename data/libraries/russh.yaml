@@ -20,7 +20,7 @@ algorithms:
         quote: upgrade libcrux-ml-kem since 0.0.3 was yanked (#606)
         retrieved: 2026-11-17
 upgrade_notes: "ML-KEM: supported in current releases; the sources don't state the first version."
-last_verified: 2026-11-17T13:34:53Z
+last_verified: 2026-12-01T22:40:14Z
 pipeline:
   watch_urls: []
   locked:
