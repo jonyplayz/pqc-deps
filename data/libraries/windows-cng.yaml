@@ -30,16 +30,16 @@ algorithms:
         retrieved: 2026-11-18
 roadmap:
   confidence: tentative
-  summary: Post-quantum TLS in SChannel is in development, following the IETF standards.
+  summary: PQC support for securing TLS is currently in development in alignment with IETF standards.
   sources:
     - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093
-      title: Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms
+      title: Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms | Microsoft Community Hub
       kind: blog
-      quote: The development of PQC support for securing TLS is proceeding in alignment with IETF standards
-      retrieved: 2026-11-18
+      quote: The development of PQC support for securing TLS is proceeding in alignment with IETF standards, aiming to provide strong protection for data in transit.
+      retrieved: 2026-12-01
 upgrade_notes: "ML-KEM and ML-DSA: supported in current releases; the sources don't state the first version."
 notes: ML-KEM and ML-DSA are generally available in the CNG API on Windows 11 (24H2, 25H2) and Windows Server 2025. Post-quantum TLS (SChannel) is not available yet.
-last_verified: 2026-11-18T08:18:37Z
+last_verified: 2026-12-01T22:40:13Z
 pipeline:
   watch_urls:
     - https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093
