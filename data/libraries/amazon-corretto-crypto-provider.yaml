@@ -33,5 +33,19 @@ algorithms:
         kind: release-notes
         quote: '* Support "pure" ML-DSA by @WillChilds-Klein in https://github.com/corretto/amazon-corretto-crypto-provider/pull/422'
         retrieved: 2026-11-13
+fips:
+  status: validated
+  certificates:
+    - "5595"
+    - "5596"
+  algorithms:
+    - ml-dsa
+  notes: Moved ACCP-FIPS to AWS-LC-FIPS 4.x, covered by FIPS certificates 5595 (dynamic) and 5596 (static). ML-DSA is an approved service in that module.
+  sources:
+    - url: https://github.com/corretto/amazon-corretto-crypto-provider/blob/HEAD/CHANGELOG.md
+      title: corretto/amazon-corretto-crypto-provider CHANGELOG.md
+      kind: changelog
+      quote: Moved ACCP-FIPS to AWS-LC-FIPS 4.x, covered by FIPS certificates [5595](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595) (dynamic) and [5596](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5596) (static). ML-DSA is an approved service in that module, so ACCP-FIPS now registers ML-DSA KeyFactory, KeyPairGenerator and Signature, and `MlDsaUtils` works in FIPS builds.
+      retrieved: 2026-12-03
 upgrade_notes: "ML-DSA: Amazon Corretto Crypto Provider 2.5.0 or later. ML-KEM: supported in current releases; the sources don't state the first version."
-last_verified: 2026-11-26T13:55:46Z
+last_verified: 2026-12-03T03:50:21Z
