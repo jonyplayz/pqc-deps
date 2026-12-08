@@ -8,11 +8,12 @@ delegates_to:
   - id: aws-lc
 applicable_algorithms:
   - hybrid-tls
-overall_status: available
+overall_status: ready
 algorithms:
   ml-kem:
     support: yes
     since_version: v1.6.1
+    experimental: false
     sources:
       - url: https://github.com/aws/s2n-tls/releases/tag/v1.6.1
         title: Release v1.6.1
@@ -22,6 +23,7 @@ algorithms:
   ml-dsa:
     support: yes
     since_version: v1.5.19
+    experimental: false
     sources:
       - url: https://github.com/aws/s2n-tls/releases/tag/v1.5.19
         title: "Release: v1.5.19"
@@ -30,11 +32,13 @@ algorithms:
         retrieved: 2026-11-17
   hybrid-tls:
     support: yes
+    default_enabled: true
+    experimental: false
     sources:
       - url: https://github.com/aws/s2n-tls/releases/tag/v1.7.14
         title: v1.7.14
         kind: release-notes
         quote: TLS 1.3 clients that send an X25519MLKEM768 key share and prefer X25519 as their classical curve now reuse the hybrid's X25519 key for the classical key share.
         retrieved: 2026-11-17
-upgrade_notes: "hybrid TLS key exchange: supported in current releases; the sources don't state the first version."
-last_verified: 2026-12-01T22:40:14Z
+upgrade_notes: "hybrid TLS key exchange: supported in current releases; the sources don't state the first version. On by default: hybrid TLS key exchange."
+last_verified: 2026-12-08T15:33:54Z
