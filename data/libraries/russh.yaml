@@ -13,14 +13,25 @@ overall_status: available
 algorithms:
   ml-kem:
     support: yes
+    experimental: false
     sources:
       - url: https://github.com/Eugeny/russh/releases/tag/v0.55.0
         title: v0.55.0
         kind: release-notes
         quote: upgrade libcrux-ml-kem since 0.0.3 was yanked (#606)
         retrieved: 2026-11-17
+  ml-dsa:
+    support: yes
+    since_version: v0.66.0
+    experimental: false
+    sources:
+      - url: https://github.com/Eugeny/russh/releases/tag/v0.66.0
+        title: v0.66.0
+        kind: release-notes
+        quote: Adds `ssh-mldsa44-ed25519` and `ssh-mldsa87-p384` post-quantum hybrid host and user keys.
+        retrieved: 2026-12-08
 upgrade_notes: "ML-KEM: supported in current releases; the sources don't state the first version."
-last_verified: 2026-12-01T22:40:14Z
+last_verified: 2026-12-08T15:33:49Z
 pipeline:
   watch_urls: []
   locked:
