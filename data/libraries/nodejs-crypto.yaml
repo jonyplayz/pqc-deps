@@ -20,6 +20,7 @@ algorithms:
   ml-kem:
     support: yes
     since_version: v24.7.0
+    experimental: false
     sources:
       - url: https://nodejs.org/api/crypto.html
         title: Crypto | Node.js v26.13.0 Documentation
@@ -31,6 +32,7 @@ algorithms:
   ml-dsa:
     support: yes
     since_version: v24.6.0
+    experimental: false
     sources:
       - url: https://nodejs.org/api/crypto.html
         title: Crypto | Node.js v26.13.0 Documentation
@@ -42,6 +44,7 @@ algorithms:
   slh-dsa:
     support: yes
     since_version: v24.8.0
+    experimental: false
     sources:
       - url: https://nodejs.org/api/crypto.html
         title: Crypto | Node.js v26.13.0 Documentation
@@ -51,7 +54,8 @@ algorithms:
           Add support for SLH-DSA keys.
         retrieved: 2026-11-09
 upgrade_notes: "ML-DSA: Node.js crypto and tls v24.6.0 or later. ML-KEM: Node.js crypto and tls v24.7.0 or later. SLH-DSA: Node.js crypto and tls v24.8.0 or later."
-last_verified: 2026-12-01T22:40:14Z
+last_verified: 2026-12-08T15:33:46Z
 pipeline:
   watch_urls:
     - https://nodejs.org/api/crypto.html
+  locked: []
