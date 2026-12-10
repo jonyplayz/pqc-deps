@@ -29,6 +29,18 @@ async function exists(url: string): Promise<{ ok: boolean; detail?: string; body
   }
 }
 
+/**
+ * A homepage or watch URL that can't be reached right now (a network error, a
+ * timeout, a bot block or a server error) says nothing about whether the page
+ * moved, so it is reported as a note. Only 404, 410 and other client errors fail.
+ */
+export function isUnreachable(detail: string | undefined): boolean {
+  const m = /^HTTP (\d{3})$/.exec(detail ?? '');
+  if (!m) return true;
+  const status = Number(m[1]);
+  return status === 401 || status === 403 || status === 429 || status >= 500;
+}
+
 export async function checkPackage(registry: Registry, name: string): Promise<Check> {
   const what = `${registry} package ${name}`;
   switch (registry) {
@@ -106,10 +118,11 @@ export async function checkIdentity(lib: Library): Promise<Check[]> {
     Boolean,
   ) as string[]) {
     const r = await exists(url);
+    const warn = !r.ok && isUnreachable(r.detail);
     checks.push({
       what: url === lib.homepage ? `homepage ${url}` : `watch URL ${url}`,
-      ok: r.ok,
-      ...(r.detail ? { detail: r.detail } : {}),
+      ok: r.ok || warn,
+      ...(r.detail ? { detail: warn ? `${r.detail}; unreachable, not counted` : r.detail } : {}),
     });
   }
   for (const [reg, names] of Object.entries(lib.package_names) as Array<[Registry, string[]]>) {
