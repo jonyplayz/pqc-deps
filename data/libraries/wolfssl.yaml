@@ -52,8 +52,17 @@ algorithms:
         kind: release-notes
         quote: Replaced the liboqs-based Falcon wrapper with a native wolfCrypt implementation (levels 1 and 5) with crypto callbacks, ARM DSP and AArch64 NEON acceleration, and removed the liboqs dependency.
         retrieved: 2026-11-25
+  hqc:
+    support: partial
+    experimental: true
+    sources:
+      - url: https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable
+        title: wolfSSL Release 5.9.6 (December 18, 2026)
+        kind: release-notes
+        quote: Experimental HQC KEM (v5.1) implementation added to wolfCrypt (PR 12394) and MLKEM1024X448 hybrid TLS key-exchange group added (PR 12420).
+        retrieved: 2026-12-23
 upgrade_notes: "ML-DSA: wolfSSL 5.7.2 or later. SLH-DSA: wolfSSL 5.9.0 or later. ML-KEM: wolfSSL 5.9.1 or later. On by default: ML-KEM."
-last_verified: 2026-12-16T15:27:03Z
+last_verified: 2026-12-23T11:34:29Z
 pipeline:
   watch_urls: []
   locked:

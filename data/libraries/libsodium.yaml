@@ -9,7 +9,7 @@ applicable_algorithms:
   - ml-kem
   - ml-dsa
   - slh-dsa
-overall_status: partial
+overall_status: available
 algorithms:
   ml-kem:
     support: yes
@@ -21,5 +21,25 @@ algorithms:
         kind: release-notes
         quote: ML-KEM768, the NIST-standardized lattice-based KEM, is accessible through the `crypto_kem_mlkem768_*()` functions.
         retrieved: 2026-11-09
-upgrade_notes: "ML-KEM: libsodium 1.0.22 or later."
-last_verified: 2026-12-16T15:27:03Z
+  ml-dsa:
+    support: yes
+    since_version: 1.0.23
+    experimental: false
+    sources:
+      - url: https://github.com/jedisct1/libsodium/releases/tag/1.0.23-RELEASE
+        title: 1.0.23
+        kind: release-notes
+        quote: ML-DSA-44 post-quantum signatures have been added, as `crypto_pqsign_mldsa44_*()`.
+        retrieved: 2026-12-23
+  slh-dsa:
+    support: yes
+    since_version: 1.0.23
+    experimental: false
+    sources:
+      - url: https://github.com/jedisct1/libsodium/releases/tag/1.0.23-RELEASE
+        title: 1.0.23
+        kind: release-notes
+        quote: SLH-DSA-SHA2-128s post-quantum signatures have been added, as `crypto_pqsign_slhdsa_sha2128s_*()`.
+        retrieved: 2026-12-23
+upgrade_notes: "ML-KEM: libsodium 1.0.22 or later. ML-DSA and SLH-DSA: libsodium 1.0.23 or later."
+last_verified: 2026-12-23T11:31:43Z
