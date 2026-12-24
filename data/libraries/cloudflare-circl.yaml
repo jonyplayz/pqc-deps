@@ -44,7 +44,7 @@ algorithms:
         quote: New SLH-DSA, improvements in ML-DSA for arm64.
         retrieved: 2026-11-13
   hybrid-tls:
-    support: partial
+    support: yes
     since_version: v1.5.0
     experimental: false
     sources:
@@ -52,6 +52,6 @@ algorithms:
         title: CIRCL v1.5.0
         kind: release-notes
         quote: "* kem: add X25519MLKEM768 TLS hybrid KEM by @bwesterb in https://github.com/cloudflare/circl/pull/510"
-        retrieved: 2026-11-19
+        retrieved: 2026-12-24
 upgrade_notes: "ML-KEM: CIRCL (Cloudflare) v1.4.0 or later. ML-DSA: CIRCL (Cloudflare) v1.5.0 or later. SLH-DSA: CIRCL (Cloudflare) v1.6.2 or later."
-last_verified: 2026-12-17T11:01:07Z
+last_verified: 2026-12-24T11:30:10Z
