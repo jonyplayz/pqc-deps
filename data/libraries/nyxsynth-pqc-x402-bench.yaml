@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema/library.schema.json
+id: nyxsynth-pqc-x402-bench
+name: NyxSynth PQC x402
+ecosystem: go
+description: Zero-dependency Go 1.27 NIST FIPS 203/204 verifier and HTTP 402 benchmark suite.
+homepage: https://nyxsynth.com
+repo: https://github.com/NyxSynth/nyxsynth-pqc-x402-bench
+package_names:
+  go:
+    - github.com/NyxSynth/nyxsynth-pqc-x402-bench
+delegates_to:
+  - id: go-crypto
+    condition: uses Go 1.27 standard library crypto/mlkem and crypto/mldsa
+applicable_algorithms:
+  - ml-kem
+  - ml-dsa
+overall_status: available
+algorithms:
+  ml-kem:
+    support: yes
+    since_version: v0.2.0
+    experimental: false
+    notes: Uses Go 1.27 stdlib crypto/mlkem (ML-KEM-768). Independent security audit is pending.
+    sources:
+      - url: https://github.com/NyxSynth/nyxsynth-pqc-x402-bench/releases/tag/v0.2.0
+        title: nyxsynth-pqc-x402-bench v0.2.0
+        kind: release-notes
+        quote: "ML-KEM-768 Round-Trip (FIPS 203): 0.224 ms/op"
+        retrieved: 2026-12-25
+  ml-dsa:
+    support: yes
+    since_version: v0.2.0
+    experimental: false
+    notes: Uses Go 1.27 stdlib crypto/mldsa (ML-DSA-65). Independent security audit is pending.
+    sources:
+      - url: https://github.com/NyxSynth/nyxsynth-pqc-x402-bench/releases/tag/v0.2.0
+        title: nyxsynth-pqc-x402-bench v0.2.0
+        kind: release-notes
+        quote: "ML-DSA-65 Verify (FIPS 204): 0.248 ms/op (0 B/op, 0 allocs/op)"
+        retrieved: 2026-12-25
+upgrade_notes: "ML-KEM and ML-DSA: nyxsynth-pqc-x402-bench v0.2.0 or later (requires Go 1.27+)."
+notes: "Stateless HTTP 402 payment mandates and receipts using Go 1.27 stdlib crypto/mlkem and crypto/mldsa. Benchmark and reference implementation; independent external security audit is pending."
+last_verified: 2026-12-25
